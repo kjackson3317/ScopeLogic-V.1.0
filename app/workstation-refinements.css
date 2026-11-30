@@ -1,0 +1,67 @@
+/* Shared workstation refinements — deliberately loaded after legacy density rules. */
+body :is(.mp-popup,.sl-action-toast,.app-dialog,.release-dialog,.modal-card,.quote-picker-modal,.parts-import-dialog,.formula-builder-modal,.advanced-rule-modal,.drawing-tool-modal,.combined-proposal-dialog,.quote-pdf-choice,.bom-pdf-selector){
+ box-sizing:border-box!important;border:2px solid var(--sl-green-dark,#3d5320)!important;border-radius:8px!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;box-shadow:0 18px 54px rgba(25,38,19,.27)!important;
+}
+body :is(.mp-popup,.sl-action-toast,.app-dialog,.release-dialog,.quote-picker-modal,.formula-builder-modal,.advanced-rule-modal,.drawing-tool-modal,.combined-proposal-dialog,.quote-pdf-choice){overflow:auto!important;overscroll-behavior:contain}
+body :is(.mp-popup-backdrop,.sl-action-toast-stack,.dialog-backdrop,.quote-picker-backdrop){padding:12px!important;background:rgba(20,30,20,.48)!important}
+body :is(.mp-popup,.sl-action-toast,.app-dialog,.release-dialog,.modal-card,.quote-picker-modal,.parts-import-dialog,.formula-builder-modal,.advanced-rule-modal,.drawing-tool-modal,.combined-proposal-dialog,.quote-pdf-choice,.bom-pdf-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border:2px solid var(--sl-green-line,#667d42)!important;border-radius:5px!important;box-sizing:border-box!important;max-width:100%;min-height:30px!important}
+body :is(.quote-picker-modal,.parts-import-dialog,.quote-pdf-choice,.combined-proposal-dialog,.bom-pdf-selector)>.quote-panel-head{margin:0!important;padding:10px 12px!important;background:var(--sl-green-pale)!important;border-bottom:2px solid var(--sl-green-dark)!important;flex-wrap:wrap;gap:8px}
+body :is(.quote-picker-modal,.parts-import-dialog,.combined-proposal-dialog) .picker-body{min-width:0;max-width:100%;box-sizing:border-box}
+body .template-batch-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding:8px;background:var(--sl-green-pale-2);border:1px solid var(--sl-green-line-soft);border-radius:5px}
+body .template-batch-toolbar>button{margin-left:auto}
+body .template-batch-toolbar>label,body .template-batch-row{display:flex;align-items:center;gap:8px}
+body .template-batch-row{padding:8px 10px;border:1px solid var(--sl-green-line-soft);border-radius:5px;background:#fff;min-width:0;cursor:pointer}
+body .template-batch-row>div{min-width:0;overflow-wrap:anywhere}
+body .template-batch-row:has(input:checked){background:var(--sl-selected)}
+/* Form controls and grids: let cells wrap instead of overlapping neighbors. */
+body :is(.quote-head-fields,.quote-difficulty-global,.summary-control-grid,.job-adjustment-grid,.adhoc-grid,.template-meta-grid,.part-filter-grid,.travel-calculator) > *{box-sizing:border-box;min-width:0}
+body .quote-difficulty-global{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(150px,200px) minmax(175px,220px)!important;align-items:start!important;gap:12px!important}
+body .quote-difficulty-global .global-markup{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+body .quote-difficulty-global .global-markup input{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+body .quote-difficulty-global .engineering-toggle{grid-column:auto!important;align-self:center;display:flex!important;align-items:center;gap:8px;padding:0!important;white-space:normal!important;overflow-wrap:normal}
+body .engineering-toggle input{flex:0 0 auto!important;width:auto!important}
+body .quote-head-fields input,body .quote-head-fields select{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+body .pricing-summary-layout{grid-template-columns:minmax(410px,460px) minmax(0,1fr)!important;gap:12px!important;padding:8px!important}
+body .pricing-summary-layout>*{min-width:0!important}
+body .quote-summary-side-card{overflow:visible!important;min-width:0!important}
+body .summary-side-grid-head,body .summary-side-row{display:grid!important;grid-template-columns:minmax(105px,1fr) minmax(100px,1fr) minmax(65px,.55fr) minmax(115px,1fr)!important;gap:5px!important;align-items:center!important;padding:5px!important}
+body .summary-side-row>b{grid-column:auto!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal}
+body .summary-side-row strong,body .summary-adder-markup{white-space:nowrap!important;font-variant-numeric:tabular-nums!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;text-align:right!important}
+body .numeric-unit-field{display:flex;position:relative;align-items:center;min-width:0;box-sizing:border-box}
+body .numeric-unit-field input{padding-right:29px!important;min-width:0!important;width:100%!important}
+body .numeric-unit-field>span{position:absolute;right:6px;pointer-events:none;font-size:10px;color:var(--sl-green-dark);font-weight:700}
+body .pricing-summary-table thead th{height:30px!important;padding:6px 9px!important;vertical-align:middle!important;background:var(--sl-green-dark)!important;color:#fff!important;font-weight:700!important;white-space:normal!important;line-height:1.25!important}
+body .pricing-summary-table{table-layout:auto!important}
+body .pricing-summary-table td:not(:first-child){white-space:nowrap!important;text-align:right!important}
+body .pricing-summary-table input[type=number]{min-width:85px!important;width:100%!important;max-width:none!important}
+/* Preserve full values; scroll the table as a unit if the viewport is narrow. */
+body :is(.quote-table-wrap,.picker-results-wrap,.table-wrap,.matrix-table-wrap,.parts-table-wrap){min-width:0;max-width:100%;overflow-x:auto}
+body input[type=number]{box-sizing:border-box!important;font-variant-numeric:tabular-nums;text-align:right;appearance:textfield;-moz-appearance:textfield}
+body input[type=number]::-webkit-inner-spin-button,body input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body :is(.quote-items-table,.parts-table,.picker-results-table,.breakout-allocation-table) input[type=number]{min-width:92px!important;width:100%!important;max-width:none!important}
+body :is(.quote-items-table,.parts-table,.picker-results-table) .money-input{min-width:120px!important}
+body .quote-items-table :is(th,td):nth-child(8){max-width:none!important}
+body .quote-items-table:not(.template-items-table) .line-markup{width:auto!important;min-width:92px!important}
+body .quote-items-table .line-markup input{min-width:80px!important;width:100%!important}
+body .quote-items-table .description-input{min-width:200px!important}
+body .quote-items-table.labor-hidden{min-width:0!important;width:100%!important}
+body .quote-items-table:not(.labor-hidden){width:100%!important;table-layout:auto!important}
+body :is(.quote-items-table,.purchasing-table,.breakout-summary-table) td:not(:first-child){font-variant-numeric:tabular-nums}
+body .quote-items-table:not(.template-items-table) td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(9)),body .breakout-summary-table td:not(:first-child){white-space:nowrap}
+/* Compact quote overview, retain native green between actual controls. */
+body .project-total-summary{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important}
+body .project-total-summary>div:not(.project-system-toggles){flex:0 1 auto!important;width:max-content!important;max-width:100%;min-width:145px;padding:8px 12px!important;border-radius:5px!important;box-sizing:border-box}
+body .project-total-summary>div:not(.project-system-toggles) b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px!important}
+body .project-system-toggles{flex:1 0 100%!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;min-width:0}
+body .project-system-toggles label{flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%;padding:6px 8px!important;border-radius:5px!important}
+body .quote-project-summary{align-items:center!important;flex-wrap:wrap!important}
+body .quote-project-summary>.project-total-toggle{flex:0 1 auto!important;width:auto!important;max-width:100%;background:transparent!important;border:0!important;padding:4px!important;box-shadow:none!important}
+body .quote-switcher-bar{display:flex!important;align-items:end!important;flex-wrap:wrap!important;gap:8px!important}
+body .quote-switcher-bar>label{flex:0 1 280px;min-width:0;max-width:100%}
+body .quote-switcher-bar .quote-number-actions{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-left:auto}
+body .quote-switcher-bar .primary{width:auto!important}
+body .breakout-reconciliation-mode{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:5px 0}
+body .breakout-reconciliation-mode select{width:auto!important;max-width:100%}
+@media(max-width:1450px){body .pricing-summary-layout{grid-template-columns:minmax(0,1fr)!important}body .pricing-notes-column{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:10px;align-items:start}body .pricing-totals-column{overflow-x:auto}}
+@media(max-width:1100px){body .quote-difficulty-global{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important}}
+@media(max-width:600px){body .summary-side-grid-head{display:none!important}body .summary-side-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}body .summary-side-row>b{grid-column:1/-1!important}body .summary-side-row strong{grid-column:1/-1!important;justify-self:end;width:auto!important}body .pricing-summary-table{min-width:580px!important}body .project-total-summary>div:not(.project-system-toggles){min-width:0}body .quote-switcher-bar .quote-number-actions{margin-left:0}body .quote-difficulty-global{grid-template-columns:1fr!important}}
