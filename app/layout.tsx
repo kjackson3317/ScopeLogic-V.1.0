@@ -13,6 +13,7 @@ import './slr-approved-layout.css';
 import './internal-matrix-workspace-enhancer.css';
 import './reports-official-releases.css';
 import './mobile-responsive.css';
+import './workstation-refinements.css';
 import type { Metadata, Viewport } from 'next';
 import WorkspaceSidebarLinks from './workspace-sidebar-links';
 import DismissibleUiBehavior from './dismissible-ui-behavior';
