@@ -28,8 +28,7 @@ export default function ScopeLogicActionToast() {
       recent.current.set(clean, now);
       const id = crypto.randomUUID();
       const kind = messageKind(clean, preferred);
-      setToasts((current) => [...current.slice(-3), { id, kind, message: clean }]);
-      window.setTimeout(() => setToasts((current) => current.filter((item) => item.id !== id)), 4300);
+      setToasts((current) => [...current, { id, kind, message: clean }]);
     };
 
     const onToast = (event: Event) => {
@@ -38,21 +37,7 @@ export default function ScopeLogicActionToast() {
     };
 
     const inspect = () => {
-      document.querySelectorAll<HTMLElement>('.app-dialog:not([data-sl-toast-seen])').forEach((node) => {
-        node.dataset.slToastSeen = 'true';
-        if (document.body.dataset.slInterimSlrSave === 'true') return;
-        const actionButtons = node.querySelectorAll<HTMLButtonElement>('.dialog-actions button');
-        if (actionButtons.length !== 1) return;
-        const title = node.querySelector<HTMLElement>('.dialog-title b')?.textContent || '';
-        const body = node.querySelector<HTMLElement>('p')?.textContent || '';
-        push([title, body].filter(Boolean).join(': '));
-      });
-      document.querySelectorAll<HTMLElement>('.mp-popup:not([data-sl-toast-seen])').forEach((node) => {
-        node.dataset.slToastSeen = 'true';
-        const title = node.querySelector<HTMLElement>('h3')?.textContent || '';
-        const body = node.querySelector<HTMLElement>('p')?.textContent || '';
-        push([title, body].filter(Boolean).join(': '), node.classList.contains('error') ? 'error' : 'success');
-      });
+      // Existing modal dialogs already display their own acknowledgment.
       document.querySelectorAll<HTMLElement>('.sl-review-workflow-message:not([data-sl-toast-seen])').forEach((node) => {
         node.dataset.slToastSeen = 'true';
         push(node.textContent || '', 'success');
@@ -81,10 +66,39 @@ export default function ScopeLogicActionToast() {
     };
   }, []);
 
-  return <div className="sl-action-toast-stack" aria-live="polite" aria-atomic="false">
-    {toasts.map((toast) => <button key={toast.id} type="button" className={`sl-action-toast ${toast.kind}`} onClick={() => setToasts((current) => current.filter((item) => item.id !== toast.id))}>
-      <span>{toast.kind === 'error' ? '!' : toast.kind === 'success' ? '✓' : 'i'}</span>
-      <b>{toast.message}</b>
-    </button>)}
+  const active = toasts[0];
+  const dismiss = () => setToasts((current) => current.slice(1));
+
+  useEffect(() => {
+    if (!active) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = document.querySelector<HTMLElement>('.sl-action-toast');
+    const button = panel?.querySelector<HTMLButtonElement>('button');
+    button?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setToasts((current) => current.slice(1));
+      } else if (event.key === 'Tab' && button) {
+        event.preventDefault();
+        button.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      if (previous?.isConnected) previous.focus();
+    };
+  }, [active?.id]);
+
+  if (!active) return null;
+  return <div className="sl-action-toast-stack">
+    <section className={`sl-action-toast ${active.kind}`} role={active.kind === 'error' ? 'alertdialog' : 'dialog'} aria-modal="true" aria-labelledby="sl-action-title" aria-describedby="sl-action-message">
+      <span className="sl-action-toast-mark" aria-hidden="true">{active.kind === 'error' ? '!' : active.kind === 'success' ? '✓' : 'i'}</span>
+      <h3 id="sl-action-title">{active.kind === 'error' ? 'Action Not Completed' : active.kind === 'success' ? 'Action Completed' : 'ScopeLogic Notice'}</h3>
+      <p id="sl-action-message">{active.message}</p>
+      <button type="button" className="primary" onClick={dismiss}>OK</button>
+    </section>
   </div>;
 }
